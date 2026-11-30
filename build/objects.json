@@ -3588,7 +3588,7 @@
     "description_links": [],
     "url": "https://core.telegram.org/bots/api#inputpollmedia",
     "type": "object",
-    "virtual": false,
+    "virtual": true,
     "fields": []
   },
   {
@@ -3597,7 +3597,7 @@
     "description_links": [],
     "url": "https://core.telegram.org/bots/api#inputpolloptionmedia",
     "type": "object",
-    "virtual": false,
+    "virtual": true,
     "fields": []
   },
   {
