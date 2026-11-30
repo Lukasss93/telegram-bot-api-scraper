@@ -35,6 +35,7 @@ async function run() {
         const description = tag.nextElementSibling.textContent ?? '-';
         const description_links = getLinks(tag.nextElementSibling);
         const type = getType(name, description);
+        const virtual = type === 'object' && description.includes('can be one of');
 
         //check if the type is valid
         if (type === 'unknown') {
@@ -92,6 +93,7 @@ async function run() {
                 }
             }
 
+            item['virtual'] = virtual;
             item['fields'] = fields;
         }
 
