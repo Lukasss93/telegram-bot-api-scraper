@@ -35,7 +35,11 @@ async function run() {
         const description = tag.nextElementSibling.textContent ?? '-';
         const description_links = getLinks(tag.nextElementSibling);
         const type = getType(name, description);
-        const virtual = type === 'object' && description.includes('be one of');
+        const virtual = type === 'object' && (
+                description.includes('be one of') 
+                || description.includes('can be any')
+                || description.includes('can be either')
+        );
 
         //check if the type is valid
         if (type === 'unknown') {

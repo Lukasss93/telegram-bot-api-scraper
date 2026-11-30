@@ -11974,7 +11974,7 @@
     ],
     "url": "https://core.telegram.org/bots/api#richtext",
     "type": "object",
-    "virtual": false,
+    "virtual": true,
     "fields": []
   },
   {
@@ -11983,7 +11983,7 @@
     "description_links": [],
     "url": "https://core.telegram.org/bots/api#richblock",
     "type": "object",
-    "virtual": false,
+    "virtual": true,
     "fields": []
   },
   {
@@ -12043,7 +12043,7 @@
     "description_links": [],
     "url": "https://core.telegram.org/bots/api#inputrichblock",
     "type": "object",
-    "virtual": false,
+    "virtual": true,
     "fields": []
   },
   {
