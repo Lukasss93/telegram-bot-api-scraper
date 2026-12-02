@@ -8,6 +8,18 @@ function isUpperCase(str) {
 
 function getType(title, description) {
     description = description.toLowerCase();
+    
+    if(title.match(/^InputRichBlock(.*)$/)) {
+        return 'object';
+    }
+
+    if(title.match(/^RichBlock(.*)$/)) {
+        return 'object';
+    }
+
+    if(title.match(/^RichText(.*)$/)) {
+        return 'object';
+    }
 
     if (isUpperCase(title[0]) && includesInArray(description, ['object', 'contains', 'represents', 'describes', 'placeholder'])) {
         return 'object';
