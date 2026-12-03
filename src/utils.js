@@ -73,7 +73,7 @@ function sanitizeType(type) {
     //corner case: array of x, x and x
     if (!!type.match(/Array of (.*)(, )?(.*) and (.*)/gi)) {
         type = type.matchAll(/(Array of |, | and )*(\w+)/gi);
-        return Array.from(type, (m) => {
+        let arrayValue = Array.from(type, (m) => {
             return m[2]
                     .replace(/Float number/g, 'Float')
                     .replace(/(Int|Integer|String|Boolean|Float|False|True)/gi, match => match.toLowerCase())
@@ -82,6 +82,8 @@ function sanitizeType(type) {
                     .replace('true', 'bool')
                     .replace('boolean', 'bool') + "[]";
         }).join("|");
+        
+        return {type: arrayValue, isArray: true};
     }
 
     //replace "or" to "|"
@@ -105,7 +107,7 @@ function sanitizeType(type) {
     //add "[]" to the end of type
     type += '[]'.repeat(arrays);
 
-    return type;
+    return {type: type, isArray: arrays > 0};
 }
 
 function getLinks(htmlNode) {
@@ -171,10 +173,10 @@ function getReturnType(description) {
         const type1 = matcher['groups']['type'] ?? null;
         const type2 = matcher['groups']?.['type2'] ?? null;
 
-        match += sanitizeType(type1);
+        match += sanitizeType(type1).type;
 
         if (type2 !== null) {
-            match += '|' + sanitizeType(type2);
+            match += '|' + sanitizeType(type2).type;
         }
         break;
     }

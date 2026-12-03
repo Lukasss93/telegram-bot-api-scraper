@@ -87,9 +87,12 @@ async function run() {
                     //get cells
                     const cells = row.querySelectorAll('td');
 
+                    const {type, isArray} = sanitizeType(cells[1].textContent.trim());
+                    
                     fields.push({
                         name: cells[0].textContent.trim(),
-                        type: sanitizeType(cells[1].textContent.trim()),
+                        type: type,
+                        is_array: isArray,
                         required: !cells[2].textContent.trim().toLowerCase().includes('optional.'),
                         description: cells[2].textContent.trim(),
                         description_links: getLinks(cells[2]),
@@ -119,10 +122,13 @@ async function run() {
                 for (let row of rows) {
                     //get cells
                     const cells = row.querySelectorAll('td');
+                    
+                    const {type, isArray} = sanitizeType(cells[1].textContent.trim());
 
                     parameters.push({
                         name: cells[0].textContent.trim(),
-                        type: sanitizeType(cells[1].textContent.trim()),
+                        type: type,
+                        is_array: isArray,
                         required: cells[2].textContent.trim().toLowerCase() === 'yes',
                         description: cells[3].textContent.trim(),
                         description_links: getLinks(cells[3]),
