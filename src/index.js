@@ -87,10 +87,11 @@ async function run() {
                     //get cells
                     const cells = row.querySelectorAll('td');
 
+                    const fieldName = cells[0].textContent.trim();
                     const {type, isArray} = sanitizeType(cells[1].textContent.trim());
                     
                     fields.push({
-                        name: cells[0].textContent.trim(),
+                        name: fieldName,
                         type: type,
                         is_array: isArray,
                         required: !cells[2].textContent.trim().toLowerCase().includes('optional.'),

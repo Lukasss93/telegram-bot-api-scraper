@@ -829,7 +829,7 @@
       },
       {
         "name": "business_intro",
-        "type": "Businessintro",
+        "type": "BusinessIntro",
         "is_array": false,
         "required": false,
         "description": "Optional. For private chats with business accounts, the intro of the business",
@@ -8931,7 +8931,7 @@
       },
       {
         "name": "opening_hours",
-        "type": "BusinessOpeningHoursinterval[]",
+        "type": "BusinessOpeningHoursInterval[]",
         "is_array": true,
         "required": true,
         "description": "List of time intervals describing business opening hours",

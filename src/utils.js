@@ -69,18 +69,20 @@ function getFirstElementSibling(current, next, stop = null) {
     }
 }
 
+function normalizeScalars(type) {
+    return type
+            .replace(/\bFloat number\b/gi, 'Float')
+            .replace(/\b(Int|Integer|String|Boolean|Float|False|True)\b/gi, match => match.toLowerCase())
+            .replace(/\binteger\b/g, 'int')
+            .replace(/\b(false|true|boolean)\b/g, 'bool');
+}
+
 function sanitizeType(type) {
     //corner case: array of x, x and x
     if (!!type.match(/Array of (.*)(, )?(.*) and (.*)/gi)) {
         type = type.matchAll(/(Array of |, | and )*(\w+)/gi);
         let arrayValue = Array.from(type, (m) => {
-            return m[2]
-                    .replace(/Float number/g, 'Float')
-                    .replace(/(Int|Integer|String|Boolean|Float|False|True)/gi, match => match.toLowerCase())
-                    .replace('integer', 'int')
-                    .replace('false', 'bool')
-                    .replace('true', 'bool')
-                    .replace('boolean', 'bool') + "[]";
+            return normalizeScalars(m[2]) + "[]";
         }).join("|");
         
         return {type: arrayValue, isArray: true};
@@ -90,13 +92,7 @@ function sanitizeType(type) {
     type = type.replace(/ or /g, '|');
 
     //replace scalar values to lowercase
-    type = type
-            .replace(/Float number/gi, 'Float')
-            .replace(/(Int|Integer|String|Boolean|Float|False|True)/gi, match => match.toLowerCase())
-            .replace('integer', 'int')
-            .replace('false', 'bool')
-            .replace('true', 'bool')
-            .replace('boolean', 'bool');
+    type = normalizeScalars(type);
 
     //count "Array of"
     let arrays = type.match(/(Array of)/gi)?.length ?? 0;
