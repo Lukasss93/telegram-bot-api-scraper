@@ -7050,6 +7050,33 @@
     ]
   },
   {
+    "name": "setMyProfilePhoto",
+    "description": "Changes the profile photo of the bot. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#setmyprofilephoto",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "photo",
+        "type": "InputProfilePhoto",
+        "is_array": false,
+        "required": true,
+        "description": "The new profile photo to set",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "removeMyProfilePhoto",
+    "description": "Removes the profile photo of the bot. Requires no parameters. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#removemyprofilephoto",
+    "type": "method",
+    "return": "bool",
+    "parameters": []
+  },
+  {
     "name": "setChatMenuButton",
     "description": "Use this method to change the bot's menu button in a private chat, or the default menu button. Returns True on success.",
     "description_links": [],
@@ -7156,6 +7183,905 @@
     ]
   },
   {
+    "name": "getAvailableGifts",
+    "description": "Returns the list of gifts that can be sent by the bot to users and channel chats. Requires no parameters. Returns a Gifts object.",
+    "description_links": [
+      {
+        "offset": 116,
+        "length": 5,
+        "link": "https://core.telegram.org/bots/api#gifts"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#getavailablegifts",
+    "type": "method",
+    "return": "Gifts",
+    "parameters": []
+  },
+  {
+    "name": "sendGift",
+    "description": "Sends a gift to the given user or channel chat. The gift can't be converted to Telegram Stars by the receiver. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#sendgift",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "user_id",
+        "type": "int",
+        "is_array": false,
+        "required": false,
+        "description": "Required if chat_id is not specified. Unique identifier of the target user who will receive the gift.",
+        "description_links": []
+      },
+      {
+        "name": "chat_id",
+        "type": "int|string",
+        "is_array": false,
+        "required": false,
+        "description": "Required if user_id is not specified. Unique identifier for the chat that will receive the gift or username of the channel in the format @username.",
+        "description_links": []
+      },
+      {
+        "name": "gift_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Identifier of the gift; limited gifts can't be sent to channel chats",
+        "description_links": []
+      },
+      {
+        "name": "pay_for_upgrade",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to pay for the gift upgrade from the bot's balance, thereby making the upgrade free for the receiver",
+        "description_links": []
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Text that will be shown along with the gift; 0-128 characters",
+        "description_links": []
+      },
+      {
+        "name": "text_parse_mode",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Mode for parsing entities in the text. See formatting options for more details. Entities other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”, “custom_emoji”, and “date_time” are ignored.",
+        "description_links": [
+          {
+            "offset": 43,
+            "length": 18,
+            "link": "https://core.telegram.org/bots/api#formatting-options"
+          }
+        ]
+      },
+      {
+        "name": "text_entities",
+        "type": "MessageEntity[]",
+        "is_array": true,
+        "required": false,
+        "description": "A JSON-serialized list of special entities that appear in the gift text. It can be specified instead of text_parse_mode. Entities other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”, “custom_emoji”, and “date_time” are ignored.",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "giftPremiumSubscription",
+    "description": "Gifts a Telegram Premium subscription to the given user. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#giftpremiumsubscription",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "user_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the target user who will receive a Telegram Premium subscription",
+        "description_links": []
+      },
+      {
+        "name": "month_count",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Number of months the Telegram Premium subscription will be active for the user; must be one of 3, 6, or 12",
+        "description_links": []
+      },
+      {
+        "name": "star_count",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Number of Telegram Stars to pay for the Telegram Premium subscription; must be 1000 for 3 months, 1500 for 6 months, and 2500 for 12 months",
+        "description_links": []
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Text that will be shown along with the service message about the subscription; 0-128 characters",
+        "description_links": []
+      },
+      {
+        "name": "text_parse_mode",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Mode for parsing entities in the text. See formatting options for more details. Entities other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”, “custom_emoji”, and “date_time” are ignored.",
+        "description_links": [
+          {
+            "offset": 43,
+            "length": 18,
+            "link": "https://core.telegram.org/bots/api#formatting-options"
+          }
+        ]
+      },
+      {
+        "name": "text_entities",
+        "type": "MessageEntity[]",
+        "is_array": true,
+        "required": false,
+        "description": "A JSON-serialized list of special entities that appear in the gift text. It can be specified instead of text_parse_mode. Entities other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”, “custom_emoji”, and “date_time” are ignored.",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "verifyUser",
+    "description": "Verifies a user on behalf of the organization which is represented by the bot. Returns True on success.",
+    "description_links": [
+      {
+        "offset": 16,
+        "length": 29,
+        "link": "https://telegram.org/verify#third-party-verification"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#verifyuser",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "user_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the target user",
+        "description_links": []
+      },
+      {
+        "name": "custom_description",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.",
+        "description_links": []
+      },
+      {
+        "name": "custom_description_parse_mode",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Mode for parsing entities in the custom description. See formatting options for more details. Only “text_link” entities are supported.",
+        "description_links": [
+          {
+            "offset": 57,
+            "length": 18,
+            "link": "https://core.telegram.org/bots/api#formatting-options"
+          }
+        ]
+      },
+      {
+        "name": "custom_description_entities",
+        "type": "MessageEntity[]",
+        "is_array": true,
+        "required": false,
+        "description": "A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of custom_description_parse_mode. Only “text_link” entities are supported.",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "verifyChat",
+    "description": "Verifies a chat on behalf of the organization which is represented by the bot. Returns True on success.",
+    "description_links": [
+      {
+        "offset": 16,
+        "length": 29,
+        "link": "https://telegram.org/verify#third-party-verification"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#verifychat",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "chat_id",
+        "type": "int|string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. Channel direct messages chats can't be verified.",
+        "description_links": []
+      },
+      {
+        "name": "custom_description",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.",
+        "description_links": []
+      },
+      {
+        "name": "custom_description_parse_mode",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Mode for parsing entities in the custom description. See formatting options for more details. Only “text_link” entities are supported.",
+        "description_links": [
+          {
+            "offset": 57,
+            "length": 18,
+            "link": "https://core.telegram.org/bots/api#formatting-options"
+          }
+        ]
+      },
+      {
+        "name": "custom_description_entities",
+        "type": "MessageEntity[]",
+        "is_array": true,
+        "required": false,
+        "description": "A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of custom_description_parse_mode. Only “text_link” entities are supported.",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "removeUserVerification",
+    "description": "Removes verification from a user who is currently verified on behalf of the organization represented by the bot. Returns True on success.",
+    "description_links": [
+      {
+        "offset": 59,
+        "length": 29,
+        "link": "https://telegram.org/verify#third-party-verification"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#removeuserverification",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "user_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the target user",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "removeChatVerification",
+    "description": "Removes verification from a chat that is currently verified on behalf of the organization represented by the bot. Returns True on success.",
+    "description_links": [
+      {
+        "offset": 60,
+        "length": 29,
+        "link": "https://telegram.org/verify#third-party-verification"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#removechatverification",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "chat_id",
+        "type": "int|string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "readBusinessMessage",
+    "description": "Marks an incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#readbusinessmessage",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection on behalf of which to read the message",
+        "description_links": []
+      },
+      {
+        "name": "chat_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the chat in which the message was received. The chat must have been active in the last 24 hours.",
+        "description_links": []
+      },
+      {
+        "name": "message_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the message to mark as read",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "deleteBusinessMessages",
+    "description": "Deletes messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#deletebusinessmessages",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection on behalf of which to delete the messages",
+        "description_links": []
+      },
+      {
+        "name": "message_ids",
+        "type": "int[]",
+        "is_array": true,
+        "required": true,
+        "description": "A JSON-serialized list of 1-100 identifiers of messages to delete. All messages must be from the same chat. See deleteMessage for limitations on which messages can be deleted.",
+        "description_links": [
+          {
+            "offset": 112,
+            "length": 13,
+            "link": "https://core.telegram.org/bots/api#deletemessage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "setBusinessAccountName",
+    "description": "Changes the first and last name of a managed business account. Requires the can_edit_name business bot right. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#setbusinessaccountname",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "first_name",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "The new value of the first name for the business account; 1-64 characters",
+        "description_links": []
+      },
+      {
+        "name": "last_name",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "The new value of the last name for the business account; 0-64 characters",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "setBusinessAccountUsername",
+    "description": "Changes the username of a managed business account. Requires the can_edit_username business bot right. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#setbusinessaccountusername",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "username",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "The new value of the username for the business account; 0-32 characters",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "setBusinessAccountBio",
+    "description": "Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#setbusinessaccountbio",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "bio",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "The new value of the bio for the business account; 0-140 characters",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "setBusinessAccountProfilePhoto",
+    "description": "Changes the profile photo of a managed business account. Requires the can_edit_profile_photo business bot right. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#setbusinessaccountprofilephoto",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "photo",
+        "type": "InputProfilePhoto",
+        "is_array": false,
+        "required": true,
+        "description": "The new profile photo to set",
+        "description_links": []
+      },
+      {
+        "name": "is_public",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to set the public photo, which will be visible even if the main photo is hidden by the business account's privacy settings. An account can have only one public photo.",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "removeBusinessAccountProfilePhoto",
+    "description": "Removes the current profile photo of a managed business account. Requires the can_edit_profile_photo business bot right. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#removebusinessaccountprofilephoto",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "is_public",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to remove the public photo, which is visible even if the main photo is hidden by the business account's privacy settings. After the main photo is removed, the previous profile photo (if present) becomes the main photo.",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "setBusinessAccountGiftSettings",
+    "description": "Changes the privacy settings pertaining to incoming gifts in a managed business account. Requires the can_change_gift_settings business bot right. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#setbusinessaccountgiftsettings",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "show_gift_button",
+        "type": "bool",
+        "is_array": false,
+        "required": true,
+        "description": "Pass True if a button for sending a gift to the user or by the business account must always be shown in the input field",
+        "description_links": []
+      },
+      {
+        "name": "accepted_gift_types",
+        "type": "AcceptedGiftTypes",
+        "is_array": false,
+        "required": true,
+        "description": "Types of gifts accepted by the business account",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "getBusinessAccountStarBalance",
+    "description": "Returns the amount of Telegram Stars owned by a managed business account. Requires the can_view_gifts_and_stars business bot right. Returns StarAmount on success.",
+    "description_links": [
+      {
+        "offset": 140,
+        "length": 10,
+        "link": "https://core.telegram.org/bots/api#staramount"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#getbusinessaccountstarbalance",
+    "type": "method",
+    "return": "StarAmount",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "transferBusinessAccountStars",
+    "description": "Transfers Telegram Stars from the business account balance to the bot's balance. Requires the can_transfer_stars business bot right. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#transferbusinessaccountstars",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "star_count",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Number of Telegram Stars to transfer; 1-10000",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "getBusinessAccountGifts",
+    "description": "Returns the gifts received and owned by a managed business account. Requires the can_view_gifts_and_stars business bot right. Returns OwnedGifts on success.",
+    "description_links": [
+      {
+        "offset": 134,
+        "length": 10,
+        "link": "https://core.telegram.org/bots/api#ownedgifts"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#getbusinessaccountgifts",
+    "type": "method",
+    "return": "OwnedGifts",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "exclude_unsaved",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that aren't saved to the account's profile page",
+        "description_links": []
+      },
+      {
+        "name": "exclude_saved",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that are saved to the account's profile page",
+        "description_links": []
+      },
+      {
+        "name": "exclude_unlimited",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that can be purchased an unlimited number of times",
+        "description_links": []
+      },
+      {
+        "name": "exclude_limited_upgradable",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that can be purchased a limited number of times and can be upgraded to unique",
+        "description_links": []
+      },
+      {
+        "name": "exclude_limited_non_upgradable",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that can be purchased a limited number of times and can't be upgraded to unique",
+        "description_links": []
+      },
+      {
+        "name": "exclude_unique",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude unique gifts",
+        "description_links": []
+      },
+      {
+        "name": "exclude_from_blockchain",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that were assigned from the TON blockchain and can't be resold or transferred in Telegram",
+        "description_links": []
+      },
+      {
+        "name": "sort_by_price",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.",
+        "description_links": []
+      },
+      {
+        "name": "offset",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results",
+        "description_links": []
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "is_array": false,
+        "required": false,
+        "description": "The maximum number of gifts to be returned; 1-100. Defaults to 100.",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "getUserGifts",
+    "description": "Returns the gifts owned and hosted by a user. Returns OwnedGifts on success.",
+    "description_links": [
+      {
+        "offset": 54,
+        "length": 10,
+        "link": "https://core.telegram.org/bots/api#ownedgifts"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#getusergifts",
+    "type": "method",
+    "return": "OwnedGifts",
+    "parameters": [
+      {
+        "name": "user_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the user",
+        "description_links": []
+      },
+      {
+        "name": "exclude_unlimited",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that can be purchased an unlimited number of times",
+        "description_links": []
+      },
+      {
+        "name": "exclude_limited_upgradable",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that can be purchased a limited number of times and can be upgraded to unique",
+        "description_links": []
+      },
+      {
+        "name": "exclude_limited_non_upgradable",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that can be purchased a limited number of times and can't be upgraded to unique",
+        "description_links": []
+      },
+      {
+        "name": "exclude_from_blockchain",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that were assigned from the TON blockchain and can't be resold or transferred in Telegram",
+        "description_links": []
+      },
+      {
+        "name": "exclude_unique",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude unique gifts",
+        "description_links": []
+      },
+      {
+        "name": "sort_by_price",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.",
+        "description_links": []
+      },
+      {
+        "name": "offset",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results",
+        "description_links": []
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "is_array": false,
+        "required": false,
+        "description": "The maximum number of gifts to be returned; 1-100. Defaults to 100.",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "getChatGifts",
+    "description": "Returns the gifts owned by a chat. Returns OwnedGifts on success.",
+    "description_links": [
+      {
+        "offset": 43,
+        "length": 10,
+        "link": "https://core.telegram.org/bots/api#ownedgifts"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#getchatgifts",
+    "type": "method",
+    "return": "OwnedGifts",
+    "parameters": [
+      {
+        "name": "chat_id",
+        "type": "int|string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier for the target chat or username of the target channel in the format @username",
+        "description_links": []
+      },
+      {
+        "name": "exclude_unsaved",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that aren't saved to the chat's profile page. Always True, unless the bot has the can_post_messages administrator right in the channel.",
+        "description_links": []
+      },
+      {
+        "name": "exclude_saved",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that are saved to the chat's profile page. Always False, unless the bot has the can_post_messages administrator right in the channel.",
+        "description_links": []
+      },
+      {
+        "name": "exclude_unlimited",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that can be purchased an unlimited number of times",
+        "description_links": []
+      },
+      {
+        "name": "exclude_limited_upgradable",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that can be purchased a limited number of times and can be upgraded to unique",
+        "description_links": []
+      },
+      {
+        "name": "exclude_limited_non_upgradable",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that can be purchased a limited number of times and can't be upgraded to unique",
+        "description_links": []
+      },
+      {
+        "name": "exclude_from_blockchain",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude gifts that were assigned from the TON blockchain and can't be resold or transferred in Telegram",
+        "description_links": []
+      },
+      {
+        "name": "exclude_unique",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to exclude unique gifts",
+        "description_links": []
+      },
+      {
+        "name": "sort_by_price",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.",
+        "description_links": []
+      },
+      {
+        "name": "offset",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results",
+        "description_links": []
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "is_array": false,
+        "required": false,
+        "description": "The maximum number of gifts to be returned; 1-100. Defaults to 100.",
+        "description_links": []
+      }
+    ]
+  },
+  {
     "name": "getUniqueGift",
     "description": "Use this method to get information about a unique gift by its name. Returns a UniqueGift object on success.",
     "description_links": [
@@ -7175,6 +8101,410 @@
         "is_array": false,
         "required": true,
         "description": "Unique name of the gift",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "convertGiftToStars",
+    "description": "Converts a given regular gift to Telegram Stars. Requires the can_convert_gifts_to_stars business bot right. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#convertgifttostars",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "owned_gift_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the regular gift that should be converted to Telegram Stars",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "upgradeGift",
+    "description": "Upgrades a given regular gift to a unique gift. Requires the can_transfer_and_upgrade_gifts business bot right. Additionally requires the can_transfer_stars business bot right if the upgrade is paid. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#upgradegift",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "owned_gift_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the regular gift that should be upgraded to a unique one",
+        "description_links": []
+      },
+      {
+        "name": "keep_original_details",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to keep the original gift text, sender and receiver in the upgraded gift",
+        "description_links": []
+      },
+      {
+        "name": "star_count",
+        "type": "int",
+        "is_array": false,
+        "required": false,
+        "description": "The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If gift.prepaid_upgrade_star_count > 0, then pass 0; otherwise, the can_transfer_stars business bot right is required and gift.upgrade_star_count must be passed.",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "transferGift",
+    "description": "Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires the can_transfer_stars business bot right if the transfer is paid. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#transfergift",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "owned_gift_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the unique gift that should be transferred",
+        "description_links": []
+      },
+      {
+        "name": "new_owner_chat_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the chat which will own the gift. The chat must have been active in the last 24 hours.",
+        "description_links": []
+      },
+      {
+        "name": "star_count",
+        "type": "int",
+        "is_array": false,
+        "required": false,
+        "description": "The amount of Telegram Stars that will be paid for the transfer from the business account balance. If positive, then the can_transfer_stars business bot right is required.",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "deleteBusinessAccountGift",
+    "description": "Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. Requires the can_convert_gifts_to_stars business bot right. The gift can be deleted only if it isn't limited (the field total_count of the Gift is omitted) and wasn't refunded. Returns True on success.",
+    "description_links": [
+      {
+        "offset": 239,
+        "length": 4,
+        "link": "https://core.telegram.org/bots/api#gift"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#deletebusinessaccountgift",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "owned_gift_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the regular gift that should be deleted",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "postStory",
+    "description": "Posts a story on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns Story on success.",
+    "description_links": [
+      {
+        "offset": 115,
+        "length": 5,
+        "link": "https://core.telegram.org/bots/api#story"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#poststory",
+    "type": "method",
+    "return": "Story",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "content",
+        "type": "InputStoryContent",
+        "is_array": false,
+        "required": true,
+        "description": "Content of the story",
+        "description_links": []
+      },
+      {
+        "name": "active_period",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Period after which the story is moved to the archive, in seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400",
+        "description_links": []
+      },
+      {
+        "name": "caption",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Caption of the story, 0-2048 characters after entities parsing",
+        "description_links": []
+      },
+      {
+        "name": "parse_mode",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Mode for parsing entities in the story caption. See formatting options for more details.",
+        "description_links": [
+          {
+            "offset": 52,
+            "length": 18,
+            "link": "https://core.telegram.org/bots/api#formatting-options"
+          }
+        ]
+      },
+      {
+        "name": "caption_entities",
+        "type": "MessageEntity[]",
+        "is_array": true,
+        "required": false,
+        "description": "A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode",
+        "description_links": []
+      },
+      {
+        "name": "areas",
+        "type": "StoryArea[]",
+        "is_array": true,
+        "required": false,
+        "description": "A JSON-serialized list of clickable areas to be shown on the story",
+        "description_links": []
+      },
+      {
+        "name": "post_to_chat_page",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to keep the story accessible after it expires",
+        "description_links": []
+      },
+      {
+        "name": "protect_content",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True if the content of the story must be protected from forwarding and screenshotting",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "repostStory",
+    "description": "Reposts a story on behalf of a business account from another business account. Both business accounts must be managed by the same bot, and the story on the source account must have been posted (or reposted) by the bot. Requires the can_manage_stories business bot right for both business accounts. Returns Story on success.",
+    "description_links": [
+      {
+        "offset": 306,
+        "length": 5,
+        "link": "https://core.telegram.org/bots/api#story"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#repoststory",
+    "type": "method",
+    "return": "Story",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "from_chat_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the chat which posted the story that should be reposted",
+        "description_links": []
+      },
+      {
+        "name": "from_story_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the story that should be reposted",
+        "description_links": []
+      },
+      {
+        "name": "active_period",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Period after which the story is moved to the archive, in seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400",
+        "description_links": []
+      },
+      {
+        "name": "post_to_chat_page",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True to keep the story accessible after it expires",
+        "description_links": []
+      },
+      {
+        "name": "protect_content",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True if the content of the story must be protected from forwarding and screenshotting",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "editStory",
+    "description": "Edits a story previously posted by the bot on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns Story on success.",
+    "description_links": [
+      {
+        "offset": 144,
+        "length": 5,
+        "link": "https://core.telegram.org/bots/api#story"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#editstory",
+    "type": "method",
+    "return": "Story",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "story_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the story to edit",
+        "description_links": []
+      },
+      {
+        "name": "content",
+        "type": "InputStoryContent",
+        "is_array": false,
+        "required": true,
+        "description": "Content of the story",
+        "description_links": []
+      },
+      {
+        "name": "caption",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Caption of the story, 0-2048 characters after entities parsing",
+        "description_links": []
+      },
+      {
+        "name": "parse_mode",
+        "type": "string",
+        "is_array": false,
+        "required": false,
+        "description": "Mode for parsing entities in the story caption. See formatting options for more details.",
+        "description_links": [
+          {
+            "offset": 52,
+            "length": 18,
+            "link": "https://core.telegram.org/bots/api#formatting-options"
+          }
+        ]
+      },
+      {
+        "name": "caption_entities",
+        "type": "MessageEntity[]",
+        "is_array": true,
+        "required": false,
+        "description": "A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode",
+        "description_links": []
+      },
+      {
+        "name": "areas",
+        "type": "StoryArea[]",
+        "is_array": true,
+        "required": false,
+        "description": "A JSON-serialized list of clickable areas to be shown on the story",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "deleteStory",
+    "description": "Deletes a story previously posted by the bot on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#deletestory",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "business_connection_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the business connection",
+        "description_links": []
+      },
+      {
+        "name": "story_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the story to delete",
         "description_links": []
       }
     ]
@@ -7212,6 +8542,102 @@
         "is_array": false,
         "required": true,
         "description": "A JSON-serialized object describing the message to be sent",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "savePreparedInlineMessage",
+    "description": "Stores a message that can be sent by a user of a Mini App. Returns a PreparedInlineMessage object.",
+    "description_links": [
+      {
+        "offset": 69,
+        "length": 21,
+        "link": "https://core.telegram.org/bots/api#preparedinlinemessage"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#savepreparedinlinemessage",
+    "type": "method",
+    "return": "PreparedInlineMessage",
+    "parameters": [
+      {
+        "name": "user_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the target user that can use the prepared message",
+        "description_links": []
+      },
+      {
+        "name": "result",
+        "type": "InlineQueryResult",
+        "is_array": false,
+        "required": true,
+        "description": "A JSON-serialized object describing the message to be sent",
+        "description_links": []
+      },
+      {
+        "name": "allow_user_chats",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True if the message can be sent to private chats with users",
+        "description_links": []
+      },
+      {
+        "name": "allow_bot_chats",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True if the message can be sent to private chats with bots",
+        "description_links": []
+      },
+      {
+        "name": "allow_group_chats",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True if the message can be sent to group and supergroup chats",
+        "description_links": []
+      },
+      {
+        "name": "allow_channel_chats",
+        "type": "bool",
+        "is_array": false,
+        "required": false,
+        "description": "Pass True if the message can be sent to channel chats",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "savePreparedKeyboardButton",
+    "description": "Stores a keyboard button that can be used by a user within a Mini App. Returns a PreparedKeyboardButton object.",
+    "description_links": [
+      {
+        "offset": 81,
+        "length": 22,
+        "link": "https://core.telegram.org/bots/api#preparedkeyboardbutton"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#savepreparedkeyboardbutton",
+    "type": "method",
+    "return": "PreparedKeyboardButton",
+    "parameters": [
+      {
+        "name": "user_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Unique identifier of the target user that can use the button",
+        "description_links": []
+      },
+      {
+        "name": "button",
+        "type": "KeyboardButton",
+        "is_array": false,
+        "required": true,
+        "description": "A JSON-serialized object describing the button to be saved. The button must be of the type request_users, request_chat, or request_managed_bot.",
         "description_links": []
       }
     ]
@@ -10169,6 +11595,104 @@
     "type": "method",
     "return": "StarAmount",
     "parameters": []
+  },
+  {
+    "name": "getStarTransactions",
+    "description": "Returns the bot's Telegram Star transactions in chronological order. On success, returns a StarTransactions object.",
+    "description_links": [
+      {
+        "offset": 91,
+        "length": 16,
+        "link": "https://core.telegram.org/bots/api#startransactions"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#getstartransactions",
+    "type": "method",
+    "return": "StarTransactions",
+    "parameters": [
+      {
+        "name": "offset",
+        "type": "int",
+        "is_array": false,
+        "required": false,
+        "description": "Number of transactions to skip in the response",
+        "description_links": []
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "is_array": false,
+        "required": false,
+        "description": "The maximum number of transactions to be retrieved. Values between 1-100 are accepted. Defaults to 100.",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "refundStarPayment",
+    "description": "Refunds a successful payment in Telegram Stars. Returns True on success.",
+    "description_links": [
+      {
+        "offset": 32,
+        "length": 14,
+        "link": "https://t.me/BotNews/90"
+      }
+    ],
+    "url": "https://core.telegram.org/bots/api#refundstarpayment",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "user_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Identifier of the user whose payment will be refunded",
+        "description_links": []
+      },
+      {
+        "name": "telegram_payment_charge_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Telegram payment identifier",
+        "description_links": []
+      }
+    ]
+  },
+  {
+    "name": "editUserStarSubscription",
+    "description": "Allows the bot to cancel or re-enable extension of a subscription paid in Telegram Stars. Returns True on success.",
+    "description_links": [],
+    "url": "https://core.telegram.org/bots/api#edituserstarsubscription",
+    "type": "method",
+    "return": "bool",
+    "parameters": [
+      {
+        "name": "user_id",
+        "type": "int",
+        "is_array": false,
+        "required": true,
+        "description": "Identifier of the user whose subscription will be edited",
+        "description_links": []
+      },
+      {
+        "name": "telegram_payment_charge_id",
+        "type": "string",
+        "is_array": false,
+        "required": true,
+        "description": "Telegram payment identifier for the subscription",
+        "description_links": []
+      },
+      {
+        "name": "is_canceled",
+        "type": "bool",
+        "is_array": false,
+        "required": true,
+        "description": "Pass True to cancel extension of the user subscription; the subscription must be active up to the end of the current subscription period. Pass False to allow the user to re-enable a subscription that was previously canceled by the bot.",
+        "description_links": []
+      }
+    ]
   },
   {
     "name": "setPassportDataErrors",

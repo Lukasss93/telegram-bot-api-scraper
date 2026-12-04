@@ -25,7 +25,7 @@ function getType(title, description) {
         return 'object';
     }
 
-    if (isLowerCase(title[0]) && includesInArray(description, ['method', 'informs'])) {
+    if (isLowerCase(title[0])) {
         return 'method';
     }
 
